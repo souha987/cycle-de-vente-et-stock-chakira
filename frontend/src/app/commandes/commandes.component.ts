@@ -50,16 +50,16 @@ import { ToastService } from '../services/toast.service';
                   <span class="item-qty">{{ it.produced || 0 }} / {{ it.quantity }} m ({{ getPct(it) }}%)</span>
                 </div>
                 <div class="progress-track">
-                  <div class="progress-fill" [style.width.%]="getPct(it)" [style.background]="getPct(it) >= 100 ? '#10b981' : '#2563eb'"></div>
+                  <div class="progress-fill" [style.width.%]="getPct(it)" [style.background]="getPct(it) >= 100 ? '#059669' : '#1d4ed8'"></div>
                 </div>
               </div>
             }
           </div>
 
           <div class="o-foot">
-            <span class="o-date">📅 {{ cmd.date_commande | date:'dd/MM/yyyy HH:mm' }}</span>
+            <span class="o-date">Créée le {{ cmd.date_commande | date:'dd/MM/yyyy HH:mm' }}</span>
             @if (canProduce) {
-              <button (click)="openProdModal(cmd)" class="btn btn-sm btn-primary">🏭 Mettre à jour Production</button>
+              <button (click)="openProdModal(cmd)" class="btn btn-sm btn-primary">Mettre à jour Production</button>
             }
           </div>
         </div>
@@ -73,7 +73,7 @@ import { ToastService } from '../services/toast.service';
         <div class="modal-box" (click)="$event.stopPropagation()">
           <div class="modal-header">
             <h3>Suivi Production — Commande #{{ selectedCmd.id }}</h3>
-            <button class="btn btn-sm btn-outline" (click)="showModal = false">✕</button>
+            <button class="btn btn-sm btn-outline" (click)="showModal = false">Fermer</button>
           </div>
           <div class="modal-body">
             <div class="form-group">
@@ -110,28 +110,28 @@ import { ToastService } from '../services/toast.service';
   `,
   styles: [`
     .page-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
-    .page-head h1 { font-size: 23px; font-weight: 800; }
+    .page-head h1 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
     .subtitle { color: var(--text-muted); font-size: 13.5px; }
     .filter-row { display: flex; gap: 8px; padding: 12px 16px; margin-bottom: 16px; flex-wrap: wrap; }
     .tab-btn {
-      padding: 7px 14px; border-radius: 8px; border: 1px solid var(--border);
-      background: #f8fafc; font-weight: 600; font-size: 13px; cursor: pointer;
+      padding: 6px 13px; border-radius: 7px; border: 1px solid var(--border);
+      background: #f8fafc; font-weight: 600; font-size: 12.5px; color: var(--text-secondary); cursor: pointer;
     }
     .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
     .orders-grid { display: grid; gap: 16px; }
     .order-card { display: flex; flex-direction: column; gap: 14px; }
     .o-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-    .o-id { font-weight: 800; color: var(--primary); margin-right: 10px; }
+    .o-id { font-weight: 700; color: var(--primary); margin-right: 10px; }
     .o-right { display: flex; align-items: center; gap: 12px; }
-    .o-total { font-size: 17px; font-weight: 800; }
-    .items-list { display: flex; flex-direction: column; gap: 10px; background: #f8fafc; padding: 12px 14px; border-radius: 8px; }
+    .o-total { font-size: 16.5px; font-weight: 800; }
+    .items-list { display: flex; flex-direction: column; gap: 10px; background: #f8fafc; padding: 12px 14px; border-radius: 8px; border: 1px solid #f1f5f9; }
     .item-info { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px; }
     .item-name { font-weight: 600; }
     .item-qty { color: var(--text-muted); font-weight: 600; }
     .o-foot { display: flex; justify-content: space-between; align-items: center; }
-    .o-date { font-size: 12.5px; color: var(--text-muted); }
+    .o-date { font-size: 12px; color: var(--text-muted); }
     .prod-edit-item { border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin-bottom: 10px; }
-    .pe-top { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 13.5px; }
+    .pe-top { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 13px; }
     .pe-controls { display: flex; gap: 8px; align-items: center; }
   `]
 })

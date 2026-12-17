@@ -17,7 +17,7 @@ import { ToastService } from '../services/toast.service';
         <p class="subtitle">Soumission et traitement des besoins en câbles</p>
       </div>
       @if (user?.role === 'CLIENT' || user?.role === 'ADMIN') {
-        <button (click)="openNewModal()" class="btn btn-primary">+ Nouvelle Demande</button>
+        <button (click)="openNewModal()" class="btn btn-primary">Nouvelle demande</button>
       }
     </div>
 
@@ -41,14 +41,14 @@ import { ToastService } from '../services/toast.service';
           </div>
           <p class="d-desc">{{ d.description }}</p>
           <div class="d-foot">
-            <span class="d-date">📅 {{ d.date_soumission | date:'dd/MM/yyyy HH:mm' }}</span>
+            <span class="d-date">Soumise le {{ d.date_soumission | date:'dd/MM/yyyy HH:mm' }}</span>
             @if (user?.role === 'COMMERCIAL' || user?.role === 'ADMIN') {
               <div class="d-actions">
                 @if (d.status === 'en attente') {
-                  <button (click)="creerDevisDepuisDemande(d)" class="btn btn-sm btn-primary">📄 Créer Devis</button>
+                  <button (click)="creerDevisDepuisDemande(d)" class="btn btn-sm btn-primary">Créer devis</button>
                 }
                 @if (d.status !== 'terminée') {
-                  <button (click)="markStatus(d, 'terminée')" class="btn btn-sm btn-outline">✓ Clôturer</button>
+                  <button (click)="markStatus(d, 'terminée')" class="btn btn-sm btn-outline">Clôturer</button>
                 }
               </div>
             }
@@ -64,20 +64,20 @@ import { ToastService } from '../services/toast.service';
         <div class="modal-box" (click)="$event.stopPropagation()">
           <div class="modal-header">
             <h3>Nouvelle Demande de Devis</h3>
-            <button class="btn btn-sm btn-outline" (click)="showModal = false">✕</button>
+            <button class="btn btn-sm btn-outline" (click)="showModal = false">Fermer</button>
           </div>
           <div class="modal-body">
             <div class="form-group">
-              <label>Ajouter un câble depuis le catalogue (assistant rapide)</label>
+              <label>Sélectionner un câble depuis le catalogue</label>
               <div style="display:flex; gap:8px;">
                 <select [(ngModel)]="selectedCableId" class="form-control">
-                  <option [ngValue]="null">-- Choisir un câble --</option>
+                  <option [ngValue]="null">-- Choisir une référence --</option>
                   @for (c of cables; track c.id) {
                     <option [ngValue]="c.id">{{ c.nom }} ({{ c.prixUnitaire }} TND/m)</option>
                   }
                 </select>
                 <input [(ngModel)]="qtyHelper" type="number" class="form-control" style="width:110px" placeholder="Mètres" />
-                <button type="button" class="btn btn-outline" (click)="appendCableToDesc()">+ Ajouter</button>
+                <button type="button" class="btn btn-outline" (click)="appendCableToDesc()">Ajouter</button>
               </div>
             </div>
             <div class="form-group">
@@ -95,23 +95,23 @@ import { ToastService } from '../services/toast.service';
   `,
   styles: [`
     .page-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
-    .page-head h1 { font-size: 23px; font-weight: 800; }
+    .page-head h1 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
     .subtitle { color: var(--text-muted); font-size: 13.5px; }
     .filter-row { display: flex; gap: 8px; padding: 12px 16px; margin-bottom: 16px; flex-wrap: wrap; }
     .tab-btn {
-      padding: 7px 14px; border-radius: 8px; border: 1px solid var(--border);
-      background: #f8fafc; font-weight: 600; font-size: 13px; cursor: pointer;
+      padding: 6px 13px; border-radius: 7px; border: 1px solid var(--border);
+      background: #f8fafc; font-weight: 600; font-size: 12.5px; color: var(--text-secondary); cursor: pointer;
     }
     .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
     .demandes-grid { display: grid; gap: 14px; }
     .demande-card { display: flex; flex-direction: column; gap: 12px; }
     .d-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
     .d-id { font-size: 12px; font-weight: 700; color: var(--primary); margin-right: 8px; }
-    .d-client { font-size: 15px; margin-right: 8px; }
+    .d-client { font-size: 14.5px; margin-right: 8px; }
     .d-email { font-size: 12.5px; color: var(--text-muted); }
-    .d-desc { font-size: 14px; color: #334155; background: #f8fafc; padding: 12px; border-radius: 8px; border: 1px solid #f1f5f9; }
+    .d-desc { font-size: 13.5px; color: var(--text-secondary); background: #f8fafc; padding: 12px 14px; border-radius: 7px; border: 1px solid #f1f5f9; }
     .d-foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-    .d-date { font-size: 12.5px; color: var(--text-muted); }
+    .d-date { font-size: 12px; color: var(--text-muted); }
     .d-actions { display: flex; gap: 8px; }
   `]
 })

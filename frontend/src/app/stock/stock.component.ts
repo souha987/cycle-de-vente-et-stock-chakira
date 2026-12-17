@@ -13,15 +13,15 @@ import { ToastService } from '../services/toast.service';
     <div class="page-head">
       <div>
         <h1>{{ user?.role === 'CLIENT' ? 'Catalogue des Câbles Chakira' : 'Gestion du Stock & Catalogue' }}</h1>
-        <p class="subtitle">Consultation des références, prix unitaires (TND), stock disponible et réservations</p>
+        <p class="subtitle">Consultation des références, tarifs unitaires (TND), stock disponible et réservations</p>
       </div>
       @if (canEdit) {
-        <button (click)="openAddModal()" class="btn btn-primary">+ Nouveau Câble</button>
+        <button (click)="openAddModal()" class="btn btn-primary">Ajouter un câble</button>
       }
     </div>
 
     <div class="card filter-bar">
-      <input [(ngModel)]="search" type="text" class="form-control search-input" placeholder="🔍 Rechercher par référence ou désignation..." />
+      <input [(ngModel)]="search" type="text" class="form-control search-input" placeholder="Rechercher par référence ou désignation..." />
       <select [(ngModel)]="selectedCat" class="form-control cat-select">
         <option value="">Toutes les catégories</option>
         @for (cat of categories; track cat) {
@@ -30,11 +30,11 @@ import { ToastService } from '../services/toast.service';
       </select>
       <label class="check-pill">
         <input type="checkbox" [(ngModel)]="onlyLowStock" />
-        <span>⚠️ Stock bas uniquement</span>
+        <span>Stock bas uniquement</span>
       </label>
     </div>
 
-    <div class="card" style="margin-top: 16px;">
+    <div class="card" style="margin-top: 16px; padding: 0;">
       <div class="table-wrap">
         <table>
           <thead>
@@ -77,9 +77,9 @@ import { ToastService } from '../services/toast.service';
                 @if (canManageStock) {
                   <td>
                     <div class="action-row">
-                      <button (click)="openStockModal(c)" class="btn btn-sm btn-outline" title="Ajuster stock">📦 Stock</button>
+                      <button (click)="openStockModal(c)" class="btn btn-sm btn-outline">Stock</button>
                       @if (canEdit) {
-                        <button (click)="openEditModal(c)" class="btn btn-sm btn-outline" title="Modifier">✏️</button>
+                        <button (click)="openEditModal(c)" class="btn btn-sm btn-outline">Modifier</button>
                       }
                     </div>
                   </td>
@@ -91,13 +91,12 @@ import { ToastService } from '../services/toast.service';
       </div>
     </div>
 
-    <!-- Modal Ajout / Edition Câble -->
     @if (showCableModal) {
       <div class="modal-backdrop" (click)="showCableModal = false">
         <div class="modal-box" (click)="$event.stopPropagation()">
           <div class="modal-header">
-            <h3>{{ editingCable ? 'Modifier le câble' : 'Ajouter un nouveau câble' }}</h3>
-            <button class="btn btn-sm btn-outline" (click)="showCableModal = false">✕</button>
+            <h3>{{ editingCable ? 'Modifier le câble' : 'Nouvelle référence câble' }}</h3>
+            <button class="btn btn-sm btn-outline" (click)="showCableModal = false">Fermer</button>
           </div>
           <div class="modal-body">
             <div class="form-row">
@@ -141,13 +140,12 @@ import { ToastService } from '../services/toast.service';
       </div>
     }
 
-    <!-- Modal Ajustement Rapide Stock -->
     @if (showStockModal && stockTarget) {
       <div class="modal-backdrop" (click)="showStockModal = false">
         <div class="modal-box" (click)="$event.stopPropagation()">
           <div class="modal-header">
-            <h3>Ajuster le stock — {{ stockTarget.reference }}</h3>
-            <button class="btn btn-sm btn-outline" (click)="showStockModal = false">✕</button>
+            <h3>Ajustement du stock — {{ stockTarget.reference }}</h3>
+            <button class="btn btn-sm btn-outline" (click)="showStockModal = false">Fermer</button>
           </div>
           <div class="modal-body">
             <p style="margin-bottom: 14px; font-weight: 600;">{{ stockTarget.nom }}</p>
@@ -177,12 +175,12 @@ import { ToastService } from '../services/toast.service';
   `,
   styles: [`
     .page-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; flex-wrap: wrap; gap: 12px; }
-    .page-head h1 { font-size: 23px; font-weight: 800; }
+    .page-head h1 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
     .subtitle { color: var(--text-muted); font-size: 13.5px; }
     .filter-bar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; padding: 14px 18px; }
     .search-input { flex: 1; min-width: 240px; }
     .cat-select { width: 220px; }
-    .check-pill { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .check-pill { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; color: var(--text-secondary); cursor: pointer; }
     .action-row { display: flex; gap: 6px; }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .form-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }

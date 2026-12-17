@@ -50,13 +50,13 @@ import { ToastService } from '../services/toast.service';
         </div>
       </div>
       <div style="margin-top: 14px;">
-        <button (click)="save()" class="btn btn-primary">💾 Enregistrer les paramètres</button>
+        <button (click)="save()" class="btn btn-primary">Enregistrer les paramètres</button>
       </div>
     </div>
   `,
   styles: [`
     .page-head { margin-bottom: 18px; }
-    .page-head h1 { font-size: 23px; font-weight: 800; }
+    .page-head h1 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
     .subtitle { color: var(--text-muted); font-size: 13.5px; }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   `]

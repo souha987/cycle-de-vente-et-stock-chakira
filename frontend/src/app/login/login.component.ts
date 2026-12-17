@@ -11,28 +11,42 @@ import { AuthService } from '../services/auth.service';
   template: `
     <div class="login-page">
       <div class="brand-panel">
-        <div class="brand-badge">⚡ CHAKIRA CÂBLES · TUNISIE</div>
+        <div class="brand-header">
+          <div class="brand-mark">CK</div>
+          <span class="brand-tag">CHAKIRA CÂBLES · ERP INDUSTRIEL</span>
+        </div>
         <h1>Cycle de Vente, Production & Gestion de Stock</h1>
         <p class="lead">
-          Plateforme industrielle unifiée pour piloter le catalogue câbles, les demandes clients,
-          la création de devis, le suivi de production en temps réel et les niveaux de stock.
+          Plateforme unifiée de pilotage commercial et industriel : catalogue technique,
+          demandes de devis, ordres de fabrication et suivi des stocks en temps réel.
         </p>
-        <div class="highlights">
-          <div class="hl-item"><span>📦</span> Stock temps réel & alertes seuils</div>
-          <div class="hl-item">📄 Cycle complet Demande → Devis → Commande</div>
-          <div class="hl-item">🏭 Suivi de fabrication & livraison atelier</div>
-          <div class="hl-item">📊 Tableaux de bord, graphiques & rapports KPI</div>
+
+        <div class="feature-list">
+          <div class="feature-item">
+            <div class="f-title">Gestion des Stocks & Réservations</div>
+            <div class="f-desc">Suivi des disponibilités par référence, seuils d'alerte et allocation automatique.</div>
+          </div>
+          <div class="feature-item">
+            <div class="f-title">Cycle Commercial Intégré</div>
+            <div class="f-desc">Transformation fluide des demandes clients en devis chiffrés puis en commandes.</div>
+          </div>
+          <div class="feature-item">
+            <div class="f-title">Pilotage Atelier & Rapports</div>
+            <div class="f-desc">Avancement de fabrication par ligne et indicateurs de performance consolidés.</div>
+          </div>
         </div>
       </div>
 
       <div class="form-panel">
         <div class="login-card">
-          <h2>Connexion à l'espace</h2>
-          <p class="sub">Identifiez-vous ou sélectionnez un profil de démonstration</p>
+          <div class="card-top">
+            <h2>Connexion à la plateforme</h2>
+            <p class="sub">Saisissez vos identifiants professionnels pour accéder à votre espace.</p>
+          </div>
 
           <div class="form-group">
             <label>Adresse email</label>
-            <input [(ngModel)]="email" type="email" class="form-control" placeholder="ex: admin@chakira.tn" (keyup.enter)="onLogin()" />
+            <input [(ngModel)]="email" type="email" class="form-control" placeholder="nom@chakira.tn" (keyup.enter)="onLogin()" />
           </div>
 
           <div class="form-group">
@@ -45,27 +59,27 @@ import { AuthService } from '../services/auth.service';
           }
 
           <button (click)="onLogin()" [disabled]="loading" class="btn btn-primary w-full">
-            {{ loading ? 'Connexion...' : 'Se connecter' }}
+            {{ loading ? 'Authentification...' : 'Se connecter' }}
           </button>
 
           <div class="demo-section">
-            <div class="demo-title">Accès rapide par rôle (Comptes vérifiés)</div>
+            <div class="demo-title">Profils d'accès rapide</div>
             <div class="demo-grid">
               <button type="button" class="demo-btn role-admin" (click)="quickLogin('admin@chakira.tn', 'admin123')">
-                <strong>🛡️ Admin</strong>
-                <span>admin&#64;chakira.tn</span>
+                <span class="role-pill pill-admin">Administrateur</span>
+                <span class="role-email">admin&#64;chakira.tn</span>
               </button>
               <button type="button" class="demo-btn role-comm" (click)="quickLogin('commercial@chakira.tn', 'commercial123')">
-                <strong>💼 Commercial</strong>
-                <span>commercial&#64;chakira.tn</span>
+                <span class="role-pill pill-comm">Commercial</span>
+                <span class="role-email">commercial&#64;chakira.tn</span>
               </button>
               <button type="button" class="demo-btn role-prod" (click)="quickLogin('production@chakira.tn', 'production123')">
-                <strong>🏭 Production</strong>
-                <span>production&#64;chakira.tn</span>
+                <span class="role-pill pill-prod">Production</span>
+                <span class="role-email">production&#64;chakira.tn</span>
               </button>
               <button type="button" class="demo-btn role-client" (click)="quickLogin('client@chakira.tn', 'client123')">
-                <strong>🏢 Client (STEG)</strong>
-                <span>client&#64;chakira.tn</span>
+                <span class="role-pill pill-client">Client (STEG)</span>
+                <span class="role-email">client&#64;chakira.tn</span>
               </button>
             </div>
           </div>
@@ -76,46 +90,56 @@ import { AuthService } from '../services/auth.service';
   styles: [`
     .login-page { display: grid; grid-template-columns: 1.15fr 1fr; min-height: 100vh; }
     .brand-panel {
-      background: linear-gradient(145deg, #0f172a 0%, #1e3a8a 65%, #0284c7 100%);
-      color: #fff; padding: 60px 56px; display: flex; flex-direction: column; justify-content: center;
+      background: #0b1120;
+      color: #f8fafc;
+      padding: 64px 56px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-right: 1px solid #1e293b;
     }
-    .brand-badge {
-      display: inline-block; align-self: flex-start;
-      background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.25);
-      padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: 0.05em;
-      margin-bottom: 24px;
+    .brand-header { display: flex; align-items: center; gap: 12px; margin-bottom: 28px; }
+    .brand-mark {
+      width: 36px; height: 36px; border-radius: 8px; background: #1d4ed8;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 13px; letter-spacing: 0.04em;
     }
-    .brand-panel h1 { font-size: 36px; line-height: 1.2; font-weight: 800; margin-bottom: 18px; }
-    .lead { font-size: 16px; color: #cbd5e1; max-width: 520px; margin-bottom: 32px; }
-    .highlights { display: grid; gap: 14px; max-width: 480px; }
-    .hl-item {
-      display: flex; align-items: center; gap: 12px;
-      background: rgba(255,255,255,0.08); padding: 12px 16px; border-radius: 10px;
-      font-size: 14.5px; font-weight: 500;
+    .brand-tag { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #94a3b8; }
+    .brand-panel h1 { font-size: 34px; line-height: 1.2; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 16px; max-width: 520px; }
+    .lead { font-size: 15px; color: #94a3b8; max-width: 500px; margin-bottom: 36px; line-height: 1.6; }
+    .feature-list { display: grid; gap: 14px; max-width: 480px; }
+    .feature-item {
+      padding: 14px 16px;
+      border-left: 2px solid #1d4ed8;
+      background: rgba(255,255,255,0.03);
+      border-radius: 0 8px 8px 0;
     }
+    .f-title { font-size: 13.5px; font-weight: 700; color: #f1f5f9; margin-bottom: 2px; }
+    .f-desc { font-size: 12.5px; color: #94a3b8; }
     .form-panel { display: flex; align-items: center; justify-content: center; padding: 32px; background: #f8fafc; }
     .login-card {
-      width: 100%; max-width: 440px; background: #fff; padding: 34px;
-      border-radius: 16px; border: 1px solid var(--border); box-shadow: var(--shadow-lg);
+      width: 100%; max-width: 430px; background: #fff; padding: 34px;
+      border-radius: 12px; border: 1px solid var(--border); box-shadow: var(--shadow-lg);
     }
-    .login-card h2 { font-size: 22px; font-weight: 800; margin-bottom: 4px; }
-    .sub { font-size: 13.5px; color: var(--text-muted); margin-bottom: 22px; }
-    .w-full { width: 100%; padding: 11px; font-size: 14.5px; margin-top: 6px; }
+    .card-top { margin-bottom: 22px; }
+    .login-card h2 { font-size: 21px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 4px; }
+    .sub { font-size: 13px; color: var(--text-muted); }
+    .w-full { width: 100%; padding: 10px; font-size: 14px; margin-top: 6px; }
     .error-box {
-      background: var(--rose-light); color: #b91c1c; border: 1px solid #fecaca;
-      padding: 10px 12px; border-radius: 8px; font-size: 13px; margin-bottom: 12px;
+      background: var(--rose-light); color: #991b1b; border: 1px solid #fecaca;
+      padding: 9px 12px; border-radius: 7px; font-size: 12.5px; font-weight: 500; margin-bottom: 12px;
     }
     .demo-section { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); }
-    .demo-title { font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px; letter-spacing: 0.04em; }
+    .demo-title { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px; letter-spacing: 0.05em; }
     .demo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .demo-btn {
-      display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
-      padding: 9px 12px; border-radius: 8px; border: 1px solid var(--border);
+      display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
+      padding: 9px 11px; border-radius: 8px; border: 1px solid var(--border);
       background: #f8fafc; cursor: pointer; text-align: left; transition: all 0.15s;
     }
-    .demo-btn:hover { background: #eff6ff; border-color: #93c5fd; transform: translateY(-1px); }
-    .demo-btn strong { font-size: 13px; color: var(--text-main); }
-    .demo-btn span { font-size: 11.5px; color: var(--text-muted); }
+    .demo-btn:hover { background: #fff; border-color: var(--primary); box-shadow: var(--shadow-sm); }
+    .role-pill { font-size: 12px; font-weight: 700; color: var(--text-main); }
+    .role-email { font-size: 11.5px; color: var(--text-muted); }
     @media (max-width: 900px) {
       .login-page { grid-template-columns: 1fr; }
       .brand-panel { display: none; }

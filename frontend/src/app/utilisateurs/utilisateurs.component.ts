@@ -14,10 +14,10 @@ import { ToastService } from '../services/toast.service';
         <h1>Gestion des Utilisateurs & Rôles</h1>
         <p class="subtitle">Administration des comptes Administrateur, Commercial, Production et Clients</p>
       </div>
-      <button (click)="openNew()" class="btn btn-primary">+ Nouvel Utilisateur</button>
+      <button (click)="openNew()" class="btn btn-primary">Nouvel utilisateur</button>
     </div>
 
-    <div class="card">
+    <div class="card" style="padding: 0;">
       <div class="table-wrap">
         <table>
           <thead>
@@ -44,7 +44,7 @@ import { ToastService } from '../services/toast.service';
                 </td>
                 <td>
                   <div style="display:flex; gap:6px;">
-                    <button (click)="openEdit(u)" class="btn btn-sm btn-outline">✏️</button>
+                    <button (click)="openEdit(u)" class="btn btn-sm btn-outline">Modifier</button>
                     <button (click)="toggle(u)" class="btn btn-sm btn-outline">
                       {{ u.active ? 'Désactiver' : 'Activer' }}
                     </button>
@@ -62,7 +62,7 @@ import { ToastService } from '../services/toast.service';
         <div class="modal-box" (click)="$event.stopPropagation()">
           <div class="modal-header">
             <h3>{{ editing ? 'Modifier Utilisateur' : 'Nouvel Utilisateur' }}</h3>
-            <button class="btn btn-sm btn-outline" (click)="showModal = false">✕</button>
+            <button class="btn btn-sm btn-outline" (click)="showModal = false">Fermer</button>
           </div>
           <div class="modal-body">
             <div class="form-group">
@@ -103,7 +103,7 @@ import { ToastService } from '../services/toast.service';
   `,
   styles: [`
     .page-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
-    .page-head h1 { font-size: 23px; font-weight: 800; }
+    .page-head h1 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
     .subtitle { color: var(--text-muted); font-size: 13.5px; }
   `]
 })

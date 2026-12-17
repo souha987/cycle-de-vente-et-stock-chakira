@@ -1,38 +1,38 @@
-# ⚡ Cycle de Vente et Stock — Chakira Câbles
+# Cycle de Vente et Stock — Chakira Câbles
 
 Plateforme web industrielle complète (Angular 17 + Node.js/Express + MySQL) permettant de piloter l'ensemble du **cycle commercial, de la production atelier et de la gestion de stock** pour **Chakira Câbles**.
 
-## 🎬 Démonstration Vidéo
+## Démonstration Vidéo
 
-https://github.com/user-attachments/assets/9f76b62c-b9b5-4d24-b992-d54acae5cd02
+https://github.com/user-attachments/assets/c8e19ee4-9234-48c1-a342-ded3be5b040c
 
 *(Vidéo de démonstration complète dans [`docs/demo.mp4`](docs/demo.mp4) : parcours Administrateur, Client, Commercial et Production)*
 
 ---
 
-## ✨ Fonctionnalités Principales
+## Fonctionnalités Principales
 
-### 🛡️ Espace Administrateur (`admin@chakira.tn`)
+### Espace Administrateur (`admin@chakira.tn`)
 - **Tableau de bord analytique** : KPIs en temps réel (stock total/disponible, chiffre d'affaires en TND, commandes en production, alertes stock bas), graphique **Stock par Catégorie** et **Production Mensuelle**.
 - **Gestion du Stock & Catalogue** : Ajout/édition de références câbles, ajustement rapide des quantités, seuils d'alerte stock bas (≤ 120 m).
 - **Gestion des Utilisateurs & Rôles** : Création, modification et activation/désactivation des comptes (`ADMIN`, `COMMERCIAL`, `PRODUCTION`, `CLIENT`).
 - **Rapports & Paramètres** : Génération de rapports instantanés depuis les données de production et configuration de l'entreprise (devise `TND`, fuseau horaire, adresse).
 
-### 💼 Espace Commercial (`commercial@chakira.tn`)
+### Espace Commercial (`commercial@chakira.tn`)
 - **Traitement des Demandes Clients** : Consultation, filtrage par statut et conversion directe en devis pré-rempli.
 - **Création & Suivi des Devis** : Devis multi-lignes avec sélection des câbles du catalogue, calcul automatique du total HT en TND, validation et transformation en commande.
 
-### 🏭 Espace Production (`production@chakira.tn`)
+### Espace Production (`production@chakira.tn`)
 - **Suivi de Fabrication Atelier** : Barres de progression ligne par ligne (`mètres produits / commandés`), incrémentation rapide (`+100 m`, `100%`), mise à jour des statuts (`en attente`, `en production`, `confirmée`, `livrée`).
 - **Synchronisation Stock** : Réservation automatique du stock à la création de commande et déduction réelle à la livraison.
 
-### 🏢 Espace Client (`client@chakira.tn`)
+### Espace Client (`client@chakira.tn`)
 - **Catalogue Câbles** : Consultation des références, caractéristiques techniques, prix unitaires et disponibilités.
 - **Cycle Commande** : Soumission de demandes avec assistant catalogue, acceptation/refus de devis en 1 clic et suivi temps réel de l'avancement de fabrication.
 
 ---
 
-## 🛠️ Stack Technique
+## Stack Technique
 
 | Couche | Technologies |
 | :--- | :--- |
@@ -42,7 +42,7 @@ https://github.com/user-attachments/assets/9f76b62c-b9b5-4d24-b992-d54acae5cd02
 
 ---
 
-## 🚀 Lancement du Projet
+## Lancement du Projet
 
 ### 1. Base de données MySQL
 Assurez-vous que MySQL est démarré avec la base `chakira_db` et configurez `backend/.env` :
@@ -72,7 +72,7 @@ L'application est accessible sur `http://localhost:4200`.
 
 ---
 
-## 🔐 Comptes de Démonstration
+## Comptes de Démonstration
 
 | Rôle | Email | Mot de passe |
 | :--- | :--- | :--- |

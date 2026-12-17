@@ -17,7 +17,7 @@ import { ToastService } from '../services/toast.service';
         <p class="subtitle">Établissement des devis, validation client et conversion en commande</p>
       </div>
       @if (canCreate) {
-        <button (click)="openNewModal()" class="btn btn-primary">+ Nouveau Devis</button>
+        <button (click)="openNewModal()" class="btn btn-primary">Nouveau devis</button>
       }
     </div>
 
@@ -64,13 +64,13 @@ import { ToastService } from '../services/toast.service';
             <div class="dv-actions">
               @if (d.status === 'pending' && (user?.role === 'CLIENT' || user?.role === 'ADMIN')) {
                 <button (click)="rejectDevis(d)" class="btn btn-sm btn-outline">Refuser</button>
-                <button (click)="convertToOrder(d)" class="btn btn-sm btn-success">✓ Accepter & Commander</button>
+                <button (click)="convertToOrder(d)" class="btn btn-sm btn-success">Accepter & Commander</button>
               }
               @if (d.status === 'pending' && user?.role === 'COMMERCIAL') {
-                <button (click)="acceptDevis(d)" class="btn btn-sm btn-primary">Valider Devis</button>
+                <button (click)="acceptDevis(d)" class="btn btn-sm btn-primary">Valider le devis</button>
               }
               @if (d.status === 'accepted' && canCreate) {
-                <button (click)="convertToOrder(d)" class="btn btn-sm btn-success">🏭 Transformer en Commande</button>
+                <button (click)="convertToOrder(d)" class="btn btn-sm btn-success">Transformer en commande</button>
               }
             </div>
           </div>
@@ -85,7 +85,7 @@ import { ToastService } from '../services/toast.service';
         <div class="modal-box" style="max-width: 720px;" (click)="$event.stopPropagation()">
           <div class="modal-header">
             <h3>Créer un Devis Commercial</h3>
-            <button class="btn btn-sm btn-outline" (click)="showModal = false">✕</button>
+            <button class="btn btn-sm btn-outline" (click)="showModal = false">Fermer</button>
           </div>
           <div class="modal-body">
             <div class="form-group">
@@ -99,7 +99,7 @@ import { ToastService } from '../services/toast.service';
 
             <div class="lines-head">
               <strong>Lignes du devis</strong>
-              <button type="button" class="btn btn-sm btn-outline" (click)="addLine()">+ Ajouter une ligne</button>
+              <button type="button" class="btn btn-sm btn-outline" (click)="addLine()">Ajouter une ligne</button>
             </div>
 
             @for (line of lines; track $index) {
@@ -111,7 +111,7 @@ import { ToastService } from '../services/toast.service';
                 </select>
                 <input [(ngModel)]="line.quantity" type="number" class="form-control" style="width:110px" placeholder="Qté (m)" />
                 <input [(ngModel)]="line.unitPrice" type="number" step="0.05" class="form-control" style="width:110px" placeholder="Prix" />
-                <button type="button" class="btn btn-sm btn-danger" (click)="removeLine($index)" [disabled]="lines.length === 1">✕</button>
+                <button type="button" class="btn btn-sm btn-outline" (click)="removeLine($index)" [disabled]="lines.length === 1">Retirer</button>
               </div>
             }
 
@@ -130,22 +130,22 @@ import { ToastService } from '../services/toast.service';
   `,
   styles: [`
     .page-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
-    .page-head h1 { font-size: 23px; font-weight: 800; }
+    .page-head h1 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
     .subtitle { color: var(--text-muted); font-size: 13.5px; }
     .devis-list { display: grid; gap: 16px; }
     .dv-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-    .dv-id { font-weight: 800; color: var(--primary); margin-right: 10px; }
+    .dv-id { font-weight: 700; color: var(--primary); margin-right: 10px; }
     .dv-email { font-size: 12.5px; color: var(--text-muted); margin-left: 8px; }
     .dv-right { display: flex; align-items: center; gap: 12px; }
-    .dv-total { font-size: 18px; font-weight: 800; color: var(--text-main); }
+    .dv-total { font-size: 17px; font-weight: 800; color: var(--text-main); }
     .dv-foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-    .dv-date { font-size: 12.5px; color: var(--text-muted); }
+    .dv-date { font-size: 12px; color: var(--text-muted); }
     .dv-actions { display: flex; gap: 8px; }
     .lines-head { display: flex; justify-content: space-between; align-items: center; margin: 12px 0 8px; }
     .line-row { display: flex; gap: 8px; margin-bottom: 8px; align-items: center; }
     .total-bar {
       display: flex; justify-content: space-between; align-items: center;
-      margin-top: 16px; padding: 12px 16px; background: #eff6ff; border-radius: 8px; font-size: 16px;
+      margin-top: 16px; padding: 12px 16px; background: #eff6ff; border-radius: 8px; font-size: 15px;
     }
   `]
 })
@@ -283,7 +283,7 @@ export class DevisComponent implements OnInit {
 
   convertToOrder(d: any) {
     this.api.createCommandeFromDevis(d.id).subscribe(() => {
-      this.toast.show(`Commande créée depuis Devis #${d.id} · Stock réservé !`);
+      this.toast.show(`Commande créée depuis Devis #${d.id} · Stock réservé`);
       this.load();
       this.router.navigate(['/commandes']);
     });
