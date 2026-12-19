@@ -1,5 +1,7 @@
 # Cycle de Vente et Stock — Chakira Câbles
 
+[![Chakira CI](https://github.com/souha987/cycle-de-vente-et-stock-chakira/actions/workflows/ci.yml/badge.svg)](https://github.com/souha987/cycle-de-vente-et-stock-chakira/actions/workflows/ci.yml)
+
 Plateforme web industrielle complète (Angular 17 + Node.js/Express + MySQL) permettant de piloter l'ensemble du **cycle commercial, de la production atelier et de la gestion de stock** pour **Chakira Câbles**.
 
 ## Démonstration Vidéo
